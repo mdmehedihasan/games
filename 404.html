@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found</title>
+<meta name="description" content="Free browser games with no login. Pick a game, share a room code and play with friends.">
+<meta property="og:title" content="TechZooala Games"><meta property="og:description" content="Pick a game and play. No login."><meta property="og:image" content="https://game.techzooala.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<style>
+@font-face{font-family:Baloo;font-weight:500;font-display:swap;src:url(/art/baloo-2-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Baloo;font-weight:700;font-display:swap;src:url(/art/baloo-2-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Baloo;font-weight:800;font-display:swap;src:url(/art/baloo-2-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:#0a5560;color:#fff8e7;font:500 17px/1.45 Baloo,system-ui,sans-serif;display:flex;flex-direction:column}
+a{color:inherit}main,header,footer{width:100%;max-width:1080px;margin:0 auto;padding:18px 20px}main{flex:1}
+header{font-weight:800;font-size:22px}h1{font-size:clamp(34px,6.5vw,52px);line-height:1.05;font-weight:800;margin:10px 0 24px;max-width:14em}
+#games{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.game{display:grid;border-radius:26px;overflow:hidden;background:#073d46;text-decoration:none;box-shadow:0 8px 0 #052d34;transition:transform .15s}
+.game:hover{transform:translateY(-3px)}.game:active{transform:translateY(4px)}
+.pic{position:relative;height:clamp(200px,34vw,290px);overflow:hidden;background:conic-gradient(#12964a 0 25%,#f5b400 0 50%,#1b6fd6 0 75%,#e0282f 0)}
+.pic::before,.pic::after{content:"";position:absolute;background:#fff}.pic::before{left:50%;top:0;bottom:0;width:12px;margin-left:-6px}.pic::after{top:50%;left:0;right:0;height:12px;margin-top:-6px}
+.pic img{position:absolute;z-index:1;height:165%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.txt{padding:18px 22px 22px;display:grid;gap:6px}h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}p{margin:0}
+.go{justify-self:start;margin-top:8px;background:#ffc02e;color:#2c1c00;font-weight:800;font-size:19px;border-radius:14px;padding:9px 26px;box-shadow:0 4px 0 #b97d00}
+.join{align-self:start;border:3px solid #ffffff2e;border-radius:26px;padding:22px;display:grid;gap:12px}
+form{display:flex;gap:10px;flex-wrap:wrap}input,button{font:inherit;min-height:50px;border-radius:14px;border:0}
+input{flex:1 1 150px;background:#073d46;color:inherit;padding:4px 16px;font-size:22px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}input::placeholder{letter-spacing:0;text-transform:none;font-size:17px;font-weight:500;color:#fff8e7b0}
+button{background:#ffc02e;color:#2c1c00;font-weight:800;padding:4px 26px;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#err{color:#ffd9a0;min-height:1.4em}footer{font-size:15px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>TechZooala Games</header>
+<main><h1>That page is not here. Pick a game instead.</h1><div id="games">
+<!-- GAMES: to add one, copy this <a> block, change the link, picture, name and text -->
+<a class="game" href="/ludo/"><div class="pic"><img src="/art/ludo.png" alt=""></div><div class="txt"><h2>Ludo</h2><p>1 to 6 players. Play friends online, the computer, or share one phone.</p><span class="go">Play Ludo</span></div></a>
+<!-- END GAMES -->
+<section class="join"><h2>Got a room code?</h2><p>Enter it to go straight to your friends' Ludo room. No login needed.</p>
+<form id="f"><input id="code" maxlength="6" aria-label="Room code" placeholder="6-character code" autocapitalize="characters" autocomplete="off" spellcheck="false"><button>Join</button></form><p id="err" role="alert"></p></section>
+</div></main><footer><a href="/ludo/privacy/">Privacy</a></footer>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const c=document.getElementById('code').value.trim().toUpperCase();
+if(/^[A-HJKMNP-Z2-9]{6}$/.test(c))location.href='/ludo/#room-'+c;else document.getElementById('err').textContent='Check the code. It has 6 letters and numbers.'});
+</script></body></html>
