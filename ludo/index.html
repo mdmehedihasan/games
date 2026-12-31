@@ -35,7 +35,7 @@ body[data-t="0"]{--bg:#7d1522}body[data-t="1"]{--bg:#0a5a30}body[data-t="2"]{--b
 .scene{width:100%;display:grid;justify-items:center}
 main{max-width:1080px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));display:grid;gap:14px;justify-items:center}
 header{width:100%;display:flex;align-items:center;gap:10px}header h1{flex:1;font-size:clamp(24px,7vw,34px);white-space:nowrap}
-header button{min-height:44px;padding:4px 14px;font-size:15px}
+header button{min-height:44px;padding:4px 14px;font-size:15px}#snd{width:44px;padding:0;display:grid;place-items:center}#snd[aria-pressed=true] #mut,#snd[aria-pressed=false] #wav{display:none}
 #frame{width:min(100%,62svh);min-width:min(100%,290px);background:var(--gold);padding:2.6%;border-radius:22px;box-shadow:0 7px 0 #b97d00,0 16px 24px #0005}
 #frame.hex{padding:0;background:none;box-shadow:none;width:min(100%,70svh)}#frame.hex #board{background:none;border-radius:0}
 body.home #frame{width:min(100%,44svh)}
@@ -53,7 +53,7 @@ body.home #frame{width:min(100%,44svh)}
 </style>
 <div id="sky" aria-hidden="true"></div><canvas id="conf" aria-hidden="true"></canvas>
 <main>
-<header><h1>LudoKnock</h1><button id="snd" aria-pressed="true">Sound on</button><button id="leave" hidden>Leave</button></header>
+<header><h1>LudoKnock</h1><button id="help">Rules</button><button id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path id="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="mut" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="leave" hidden>Leave</button></header>
 <div class="scene"><div id="frame"><svg id="board" viewBox="0 0 1200 1200" role="group" aria-label="Ludo board"></svg></div></div>
 <style>
 .row{display:flex;gap:10px}.row>*{flex:1}
@@ -79,6 +79,12 @@ label{display:grid;gap:2px;font-weight:700}
 .pick button{padding:0;font-size:20px;font-weight:800}.pick button[aria-pressed=true]{background:var(--gold);color:#2c1c00}.pick button:disabled{opacity:.25}
 #vid{width:min(260px,100%);aspect-ratio:1;justify-self:center;border-radius:50%;object-fit:cover;background:#0004;transform:scaleX(-1)}
 a{color:var(--gold)}.btn{display:grid;place-items:center;min-height:46px;border-radius:14px;background:var(--deep);color:var(--ink);font-weight:700;text-decoration:none}.plain{background:none;text-decoration:underline;font-size:15px}dialog p{font-size:15px}
+#chat{display:grid;gap:8px;background:var(--deep);border-radius:18px;padding:10px}
+#log{height:132px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:4px;align-content:start;font-size:16px;line-height:1.3}
+#log p{overflow-wrap:anywhere}#log b{margin-right:6px}#log i{opacity:.75;font-style:normal}
+#reacts{display:flex!important;overflow-x:auto;scrollbar-width:none}#reacts[hidden]{display:none!important}#reacts button{flex:0 0 52px}#quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#quick button{flex:none;min-height:44px;padding:2px 14px;font-size:15px;background:#ffffff1f}
+#say{display:flex;gap:8px}#say input{flex:1}#say button{padding:4px 18px}
+#rules{width:min(460px,94vw);max-height:88svh;overflow:auto}#rules h3{margin:4px 0 -6px;font-size:18px;color:var(--gold)}#rules ul{margin:0;padding-left:20px;font-size:16px;line-height:1.4;display:grid;gap:4px}
 #pic{width:76px;height:76px;padding:0;border-radius:50%;flex:none;border:4px solid var(--gold);font-size:14px;line-height:1.1;overflow:hidden;background:var(--deep) center/cover}
 dialog{border:0;border-radius:22px;background:#0a4550;color:var(--ink);padding:18px;width:min(340px,92vw)}dialog::backdrop{background:#000a}
 dialog form{display:grid;gap:12px}#cv{width:min(260px,100%);aspect-ratio:1;justify-self:center;border-radius:50%;background:#0004;touch-action:none;cursor:grab}
@@ -114,11 +120,25 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:none}
  <p class="small" id="roomline" style="grid-column:1/-1"></p>
 </section>
 <section class="panel" id="over" hidden><h2>Final places</h2><div class="list" id="ranks"></div><button class="go" id="again">Play again</button></section>
+<section id="chat" hidden aria-label="Room chat">
+ <div id="log" role="log" aria-live="polite"></div>
+ <div id="quick"></div>
+ <form id="say"><input id="msgbox" maxlength="120" aria-label="Message" placeholder="Message your room" autocomplete="off" enterkeyhint="send"><button class="go">Send</button></form>
+</section>
 </div>
 </main>
+<dialog id="rules" aria-labelledby="rulesh"><form method="dialog"><h2 id="rulesh" tabindex="-1" autofocus style="outline:0">How to play</h2>
+<h3>Goal</h3><p>Be the first to bring all four of your tokens home. The rest play on for the next places.</p>
+<h3>Your turn</h3><ul><li>Tap the dice to roll, then tap a glowing token. A dashed circle shows where it will land.</li><li>If you have only one possible move, the game makes it for you. If you have none, your turn passes.</li></ul>
+<h3>Starting</h3><ul><li>Roll a <b>6</b> to bring a token out of your court onto your colored star.</li><li>Tokens travel clockwise around the board.</li></ul>
+<h3>Roll again</h3><ul><li>You roll again after a <b>6</b>, after sending a token back, or when a token gets home.</li><li>Three 6s in a row: the third one doesn't count and you lose the turn.</li></ul>
+<h3>Sending tokens back</h3><ul><li>Land on another player's token to send it back to its court.</li><li>Nobody can be sent back on a <b>star square</b>. Different colors can share it.</li><li>There are no blocks. Two tokens together can still be passed, or both sent back.</li></ul>
+<h3>Getting home</h3><ul><li>After one trip around, a token turns into the lane of its own color. Only that color can enter, so it's safe there.</li><li>You need the exact number to reach the center.</li></ul>
+<h3>Playing online</h3><ul><li>If someone takes longer than 30 seconds, another player can play that turn for them.</li><li>If someone leaves, the computer takes over their tokens.</li></ul>
+<button class="go">Got it</button></form></dialog>
 <dialog id="player" aria-labelledby="whoname"><form method="dialog"><h2 id="whoname"></h2><button type="button" id="hide"></button><a class="btn" id="report">Report this player</a><button>Close</button></form></dialog>
 <dialog id="info" aria-label="Privacy and help"><form method="dialog"><h2>Privacy and help</h2>
-<p>LudoKnock has no accounts, ads or tracking.</p><p>Your name and photo are kept on your phone. In an online room they are sent, encrypted, to the people who have your room code. A room is erased when the last player leaves, or one day after its last move.</p><p>Your camera is used only when you tap Use camera.</p><p>To hide or report someone, tap their court during an online game.</p>
+<p>LudoKnock has no accounts, ads or tracking.</p><p>Your name and photo are kept on your phone. In an online room they are sent with your chat messages, encrypted, to the people who have your room code. A room is erased when the last player leaves, or one day after its last move.</p><p>Your camera is used only when you tap Use camera.</p><p>To hide or report someone, tap their court during an online game.</p>
 <p>Contact: <a id="mail"></a></p><button>Close</button></form></dialog>
 <dialog id="crop" aria-label="Your photo"><form method="dialog"><h2>Your photo</h2>
 <video id="vid" playsinline muted hidden></video><canvas id="cv" width="260" height="260"></canvas><p class="small" id="croptip">Upload a photo or take one with your camera.</p>
@@ -126,13 +146,13 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:none}
 <input id="file" type="file" accept="image/*" hidden><input id="shot" type="file" accept="image/*" capture="user" hidden><button type="button" class="go" id="snap" hidden>Take photo</button><button type="button" class="go" id="use" hidden>Use this photo</button>
 <div class="row"><button type="button" id="choose">Upload photo</button><button type="button" id="cam">Use camera</button></div>
 <div class="row"><button type="button" id="nopic">Remove photo</button><button>Close</button></div></form></dialog>
-<script src="config.js"></script>
-<script src="lib.js"></script>
+<script src="config.js?v=103"></script>
+<script src="lib.js?v=103"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js"></script>
+<script src="relay.js?v=103"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
@@ -202,7 +222,8 @@ let myPic=okPic(ls.get('ludo-pic')),seenFx=null;
 const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
 const clean=d=>{const G=d.g||{},N=int(d.n,2,6,4),B=size(N),f=fresh(0,B),E=13*B+4,m=G.mv||{},r={host:String(d.host||''),n:N,seats:{},g:null};
   for(let i=0;i<6;i++){const s=d.seats?.['s'+i]||{};r.seats['s'+i]={k:['human','bot'].includes(s.k)?s.k:'',id:String(s.id||''),name:String(s.name||'').slice(0,14),pic:okPic(s.pic)}}
-  r.fx=SIX.map(i=>{const x=d.fx?.['s'+i]||{};return{e:int(x.e,0,5,-1),at:Number.isFinite(x.at)?x.at:0}});
+  r.chat=SIX.flatMap(i=>{const c=d.chat?.['s'+i]||{};return(Array.isArray(c.m)?c.m:[]).slice(-8).filter(m=>m&&typeof m.t==='string'&&m.t.trim()&&Number.isFinite(m.at)&&m.at<Date.now()+6e5).map(m=>({i,id:String(c.id||''),name:String(c.name||'Player').slice(0,14),t:m.t.slice(0,120),at:m.at}))}).sort((a,b)=>a.at-b.at);
+  r.fx=SIX.map(i=>{const x=d.fx?.['s'+i]||{};return{e:int(x.e,0,11,-1),at:Number.isFinite(x.at)?x.at:0}});
   r.g={phase:['lobby','play','over'].includes(G.phase)?G.phase:'lobby',n:int(G.n,0,1e9,0),turn:int(G.turn,0,B-1,0),die:int(G.die,0,6,0),by:int(G.by,0,B-1,0),stage:G.stage==='move'?'move':'roll',six:int(G.six,0,3,0),note:String(G.note||''),
     pos:f.pos.map((a,p)=>a.map((_,t)=>int(G.pos?.[p]?.[t],-1,E,-1))),ranks:(Array.isArray(G.ranks)?G.ranks:[]).filter(x=>int(x,0,B-1,-1)>=0),
     mv:{p:int(m.p,0,B-1,0),t:int(m.t,-1,3,-1),from:int(m.from,-1,E,0),to:int(m.to,0,E,0),caps:(Array.isArray(m.caps)?m.caps:[]).filter(x=>int(x,0,B*4-1,-1)>=0)}};
@@ -221,7 +242,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac)wake()
 const tone=(f,d=.12,w=0,vol=.35,type='triangle',to=f)=>{if(!sound||!ac||ac.state!=='running')return;try{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(out);o.start(t);o.stop(t+d+.02)}catch{}};
 let nb;const knock=(w,vol=.5,f=1800)=>{if(!sound||!ac||ac.state!=='running')return;try{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.06|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}
   const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=nb;q.type='bandpass';q.frequency.value=f;v.gain.value=vol;n.connect(q).connect(v).connect(out);n.start(ac.currentTime+w)}catch{}};
-const sfx={roll(){[0,.07,.13,.21,.3,.41,.54,.68].forEach((w,i)=>knock(w,1.6-i*.12,1300+Math.random()*1500))},hop(v){tone(392*2**([0,2,4,7,9][v%5]/12+Math.min(2,v/26|0)),.11,0,.4)},
+const sfx={msg(){tone(660,.09,0,.3,'sine');tone(990,.14,.08,.3,'sine')},roll(){[0,.07,.13,.21,.3,.41,.54,.68].forEach((w,i)=>knock(w,1.6-i*.12,1300+Math.random()*1500))},hop(v){tone(392*2**([0,2,4,7,9][v%5]/12+Math.min(2,v/26|0)),.11,0,.4)},
  six(){[523,659,784].forEach((f,i)=>tone(f,.16,i*.08,.35,'square'))},cap(){tone(700,.45,0,.45,'sawtooth',90);knock(.02,2,500);knock(.12,1.6,300)},home(){[523,659,784,1047].forEach((f,i)=>tone(f,.28,i*.09,.4))},
  turn(){tone(784,.14,0,.35);tone(1175,.24,.12,.35)},pop(){tone(300,.14,0,.4,'sine',900)},none(){tone(260,.22,0,.3,'triangle',170)},win(){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,i===7?.8:.17,i*.14,.4,'square'))}};
 
@@ -288,7 +309,7 @@ const shout=(w,c)=>{const t=el('text',{x:G.C[0],y:G.C[1]+.7,'text-anchor':'middl
 const joy=p=>ani(av[p],[{transform:'scale(1)'},{transform:'scale(1.3) rotate(-12deg)'},{transform:'scale(1.3) rotate(12deg)'},{transform:'scale(1)'}],{duration:650});
 const ouch=p=>ani(av[p],[0,-.35,.35,-.3,.25,0].map(x=>({transform:`translateX(${x*K}px)`})),{duration:480});
 const buzz=v=>{if(sound)try{navigator.vibrate?.(v)}catch{}};
-const REACT=['👏','😂','😮','😡','🔥','❤️'];
+const REACT=['👏','😂','😮','😡','🔥','❤️','😭','😎','🙏','🎉','💪','👋'];
 const popReact=(p,e)=>{const[x,y]=G.yc(p);const t=el('text',{x,y:y+.85,'text-anchor':'middle','font-size':G.B===6?2:2.6},fxL);t.textContent=REACT[e];sfx.pop();joy(p);
  if(still)setTimeout(()=>t.remove(),1500);else gone(t,[{transform:'scale(.1)',opacity:0},{transform:'scale(1.3) rotate(-10deg)',opacity:1,offset:.15},{transform:'scale(1) rotate(8deg)',opacity:1,offset:.65},{transform:'translateY(-144px) scale(.8)',opacity:0}],{duration:1900})};
 let bits=[],raf=0;const confetti=(n,cols)=>{if(still)return;const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
@@ -330,6 +351,7 @@ function ui(){
  const ph=mode==='home'?'home':g.phase;setBoard(g.pos.length);
  document.body.className=mode==='home'?'home':'';
  for(const k of['home','lobby','play','over'])$(k).hidden=k!==ph;
+ $('chat').hidden=mode!=='online'||mySeat()===undefined;drawChat();
  $('leave').hidden=mode==='home';
  document.body.dataset.t=ph==='play'?(anim?g.by:g.turn):'';window.LudoNative?.tint(ph==='play'?(anim?g.by:g.turn):-1);
  av.forEach((A,i)=>{const q=seat(i);A.style.display=q.k?'':'none';
@@ -401,18 +423,36 @@ async function sit(want){
   fail('The room is busy. Tap a seat to try again.')}
  catch(e){fail('Could not join. Check your connection and tap a seat.')}}
 function enter(c){
- fail('');mode='online';code=c;room=null;seenFx=null;g=fresh();shown=null;busy=false;unlist?.();unlist=null;unsub?.();
+ fail('');mode='online';code=c;room=null;seenFx=null;seenChat=null;g=fresh();shown=null;busy=false;unlist?.();unlist=null;unsub?.();
  ls.set('ludo-room',c);
  let first=true;const slow=setTimeout(()=>fail('Still trying to reach the room…'),10000);
  unsub=db.doc('games/'+c).onSnapshot(s=>{
   if(c!==code||mode!=='online')return;
   if(!s.exists){if(s.metadata.fromCache)return;clearTimeout(slow);goHome();fail('Room '+c+' was not found or has closed.');return}
-  const r=clean(s.data());room=r;if(!s.metadata.fromCache){if(seenFx)r.fx.forEach((x,i)=>{if(x.at&&x.at!==seenFx[i].at&&x.e>=0&&!hid.has(seat(i).id))popReact(i,x.e)});seenFx=r.fx}
+  const r=clean(s.data());room=r;if(!s.metadata.fromCache){if(seenFx)r.fx.forEach((x,i)=>{if(x.at&&x.at!==seenFx[i].at&&x.e>=0&&!hid.has(seat(i).id))popReact(i,x.e)});seenFx=r.fx;newChat(r.chat)}
   if(!s.metadata.fromCache&&first){first=false;clearTimeout(slow);fail('');if(r.g.phase==='lobby'&&mySeat()===undefined)sit()}
   if(r.g.n>g.n||shown===null||(r.g.n===g.n&&JSON.stringify(r.g)!==JSON.stringify(g))){if(r.g.n===g.n)shown=null;g=r.g;show()}
   else if(!anim){place(g.pos);ui();drive()}
  },()=>{clearTimeout(slow);fail('Lost the connection to the room. Reload the page to come back.')});
 }
+/* ---- chat: each player keeps their own last 8 messages in the room ---- */
+let seenChat=null,chatKey='',lastSay=0;
+const RUDE=/\b(f+u+c+k\w*|motherf\w+|s+h+i+t+\w*|b+i+t+c+h+\w*|cunt\w*|asshole\w*|dick(head)?s?|puss(y|ies)|whore\w*|slut\w*|nigg\w+|fag(got)?s?|retard\w*|bastards?|kill yourself|kys)\b/gi;
+const tidy=t=>t.replace(RUDE,w=>'*'.repeat(w.length));
+const chatList=()=>(room?.chat||[]).filter(m=>!hid.has(m.id));
+function drawChat(){const l=mode==='online'?chatList():[],k=code+l.map(m=>m.id+m.at).join()+[...hid].length;if(k===chatKey)return;chatKey=k;const box=$('log');
+ if(!l.length){const p=document.createElement('p'),i=document.createElement('i');i.textContent='No messages yet. Say hello!';p.append(i);box.replaceChildren(p);return}
+ box.replaceChildren(...l.map(m=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=(m.id===uid?'You':m.name)+':';b.style.color=['#ff9a9d','#7fe3a4','#ffd766','#9cc8ff','#d9a8ff','#8fe6f7'][m.i];p.append(b,tidy(m.t));return p}));box.scrollTop=box.scrollHeight}
+function newChat(l){if(seenChat){const f=l.filter(m=>!seenChat.has(m.id+m.at)&&!hid.has(m.id));f.forEach(m=>{if(seat(m.i).id===m.id)bubble(m.i,tidy(m.t))});if(f.some(m=>m.id!==uid)){sfx.msg();buzz(20)}}seenChat=new Set(l.map(m=>m.id+m.at))}
+const bubs=[];function bubble(p,t){bubs[p]?.remove();const w=[...t].length>18?[...t].slice(0,17).join('')+'…':t,W=Math.min(8.5,[...w].length*.44+1.1),[x,y]=G.yc(p),cx=Math.max(W/2+.2,Math.min(G.W-W/2-.2,x)),g=bubs[p]=el('g',{},fxL);
+ el('rect',{x:cx-W/2,y:y-.75,width:W,height:1.5,rx:.6,fill:'#fff',stroke:HEX[p],'stroke-width':.14},g);const T=el('text',{x:cx,y:y+.27,'text-anchor':'middle','font-size':.8,'font-weight':700,fill:DARK},g);T.textContent=w;
+ if(still)setTimeout(()=>g.remove(),2600);else gone(g,[{transform:'scale(.3)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.07},{transform:'scale(1)',opacity:1,offset:.9},{transform:'scale(.9)',opacity:0}],{duration:3200})}
+function say(t){t=tidy(t.trim().slice(0,120));const i=mySeat();if(!t||i===undefined||Date.now()-lastSay<700)return false;lastSay=Date.now();
+ const m=(room.chat||[]).filter(x=>x.i===i&&x.id===uid).slice(-7).map(x=>({t:x.t,at:x.at}));m.push({t,at:Date.now()});
+ db.doc('games/'+code).update({chat:{['s'+i]:{id:uid,name:nm(i),m}}}).catch(()=>fail('Your message did not send. Check your connection.'));return true}
+$('say').onsubmit=e=>{e.preventDefault();if(say($('msgbox').value))$('msgbox').value=''};
+$('quick').replaceChildren(...['Hi all!','Your turn!','Nice move!','Oh no!','So close!','One more game?','Good game!'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>say(t);return b}));
+$('help').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
 /* ---- how many people and computers ---- */
 let people=int(+ls.get('ludo-people'),1,6,2),bots=int(+(ls.get('ludo-bots')??0),0,5,0);
 const deal=all=>{const s={},o=order(people+bots);SIX.forEach(i=>s['s'+i]=none());
@@ -448,7 +488,7 @@ $('leave').onclick=async()=>{
 $('invite').onclick=async()=>{const b=$('invite'),text='Join my Ludo game! Room code: '+code+'\nPlay in your browser: '+WEB_URL+'#room-'+code+'\nOr open the LudoKnock app and enter the code. No login needed.';
  try{if(window.LudoNative){LudoNative.share(text);return}if(Lib.Capacitor.isNativePlatform()){await Lib.Share.share({title:'LudoKnock',text});return}if(navigator.share){await navigator.share({title:'LudoKnock',text});return}}catch(e){return}
  try{await navigator.clipboard.writeText(text);b.textContent='Invite copied';setTimeout(()=>b.textContent='Share room code',2000)}catch{fail('Send your friends this code: '+code)}};
-const sndUI=()=>{$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};
+const sndUI=()=>{$('snd').setAttribute('aria-pressed',sound)};
 $('snd').onclick=()=>{sound=!sound;ls.set('ludo-snd',sound?'1':'0');sndUI();wake();if(sound)setTimeout(sfx.home,120)};sndUI();
 
 $('reacts').replaceChildren(...REACT.map((e,k)=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-label','Send reaction '+e);b.onclick=()=>{const i=mySeat();if(i===undefined||Date.now()-lastR<600)return;lastR=Date.now();db.doc('games/'+code).update({fx:{['s'+i]:{e:k,at:Date.now()}}}).catch(()=>{})};return b}));
@@ -461,7 +501,7 @@ const load=(src,done)=>{const i=new Image();i.onload=()=>{im=i;ox=oy=0;$('zoom')
 const cropUI=n=>{$('zl').hidden=$('use').hidden=!n};
 function openPic(p){picSeat=p;im=null;X.clearRect(0,0,260,260);cropUI(false);const cur=mode==='local'?seat(p).pic:myPic;$('nopic').hidden=!cur;$('croptip').textContent='Upload a photo or take one with your camera.';if(cur)load(cur);$('crop').showModal()}
 const savePic=p=>{if(mode==='local'){room.seats['s'+picSeat].pic=p}else{myPic=p;ls.set('ludo-pic',p);const i=mySeat();if(mode==='online'&&i!==undefined)setSeat(i,{...seat(i),pic:p})}picUI();ui();$('crop').close()};
-let whoId='';const openWho=p=>{whoId=seat(p).id;$('whoname').textContent=nm(p);$('hide').textContent=hid.has(whoId)?'Show photo and reactions':'Hide photo and reactions';$('report').href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('LudoKnock report')+'&body='+encodeURIComponent('I want to report player "'+nm(p)+'" in room '+code+'. What happened: ');$('player').showModal()};
+let whoId='';const openWho=p=>{whoId=seat(p).id;$('whoname').textContent=nm(p);$('hide').textContent=hid.has(whoId)?'Show photo, chat and reactions':'Hide photo, chat and reactions';$('report').href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('LudoKnock report')+'&body='+encodeURIComponent('I want to report player "'+nm(p)+'" in room '+code+'. What happened: ');$('player').showModal()};
 $('hide').onclick=()=>{hid.has(whoId)?hid.delete(whoId):hid.add(whoId);ls.set('ludo-hide',[...hid].slice(-200).join(','));$('player').close();ui()};
 $('about').onclick=()=>$('info').showModal();$('mail').href='mailto:'+SUPPORT_EMAIL;$('mail').textContent=SUPPORT_EMAIL;
 let cam=null;

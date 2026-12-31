@@ -1,6 +1,6 @@
 /* Private rooms: the room code makes both the address and the encryption key, so relays only ever see scrambled data. */
 {
-const {mqtt,nacl,scrypt}=Lib, rooms={}, te=new TextEncoder(), td=new TextDecoder(), KEY=/^(meta|g|[sx][0-5])$/;
+const {mqtt,nacl,scrypt}=Lib, rooms={}, te=new TextEncoder(), td=new TextDecoder(), KEY=/^(meta|g|[sxc][0-5])$/;
 let up;const ready=new Promise(r=>up=r);
 const join=(c,r)=>{if(r.topic&&c.connected)c.subscribe(r.topic+'/+',{qos:1},e=>{if(!e&&!r.synced)setTimeout(()=>{r.synced=true;r.up();tell(r)},1200)})};
 const tell=r=>{clearTimeout(r.t);r.t=setTimeout(()=>r.synced&&r.subs.forEach(f=>f()),30)};
@@ -20,13 +20,13 @@ const send=async(c,k,d)=>{const r=open(c);await r.wait;let p='';
  if(d){const m=r.have[k]={k,v:Math.max(Date.now(),(r.have[k]?.v||0)+1),d},n=nacl.randomBytes(24),x=nacl.secretbox(te.encode(JSON.stringify(m)),n,r.key);p=new Uint8Array(24+x.length);p.set(n);p.set(x,24);p=Lib.Buf(p)}else delete r.have[k];tell(r);
  /* a room disappears from the relays by itself one day after its last move */
  return Promise.race([Promise.any(cs.map(m=>new Promise((y,n)=>m.publish(r.topic+'/'+k,p,{qos:1,retain:true,properties:d?{messageExpiryInterval:86400}:{}},e=>e?n(e):y())))),new Promise((_,n)=>setTimeout(()=>n(new Error('timeout')),9000))])};
-const read=c=>{const h=open(c).have,m=h.meta?.d,g=h.g?.d;if(!m||!g)return;const seats={},fx={};for(let i=0;i<6;i++){seats['s'+i]=h['s'+i]?.d||{k:'',id:'',name:''};fx['s'+i]=h['x'+i]?.d||{}}return structuredClone({...m,seats,fx,g})};
+const read=c=>{const h=open(c).have,m=h.meta?.d,g=h.g?.d;if(!m||!g)return;const seats={},fx={},chat={};for(let i=0;i<6;i++){seats['s'+i]=h['s'+i]?.d||{k:'',id:'',name:''};fx['s'+i]=h['x'+i]?.d||{};chat['s'+i]=h['c'+i]?.d||{}}return structuredClone({...m,seats,fx,chat,g})};
 const snap=(id,d)=>({id,exists:!!d,data:()=>d,metadata:{fromCache:false}});
 const put=(c,d,all)=>{const j=[],m={};for(const k of['host','at','open','n'])if(k in d)m[k]=d[k];
  if(all||'open'in d)j.push(send(c,'meta',{...(all?{}:open(c).have.meta?.d),...m}));
- for(const s in d.seats||{})j.push(send(c,s,d.seats[s]));for(const x in d.fx||{})j.push(send(c,'x'+x[1],d.fx[x]));if(d.g)j.push(send(c,'g',d.g));return Promise.all(j)};
+ for(const s in d.seats||{})j.push(send(c,s,d.seats[s]));for(const x in d.fx||{})j.push(send(c,'x'+x[1],d.fx[x]));for(const x in d.chat||{})j.push(send(c,'c'+x[1],d.chat[x]));if(d.g)j.push(send(c,'g',d.g));return Promise.all(j)};
 const doc=p=>{const c=p.split('/')[1];return{get:async()=>{await open(c).wait;return snap(c,read(c))},set:d=>put(c,d,true),update:d=>put(c,d),
- delete:()=>Promise.all(['meta','g',...[0,1,2,3,4,5].flatMap(i=>['s'+i,'x'+i])].map(k=>send(c,k,null))),acquire:async()=>({acquired:true}),
+ delete:()=>Promise.all(['meta','g',...[0,1,2,3,4,5].flatMap(i=>['s'+i,'x'+i,'c'+i])].map(k=>send(c,k,null))),acquire:async()=>({acquired:true}),
  onSnapshot:f=>{const r=open(c),h=()=>f(snap(c,read(c)));r.subs.add(h);if(r.synced)setTimeout(()=>r.subs.has(h)&&h(),0);return()=>{r.subs.delete(h);shut(c)}}}};
 window.claude={use:async n=>n==='db'?(await ready,{doc}):null};
 setTimeout(()=>{if(!cs.some(c=>c.connected))document.getElementById('net').textContent='Still connecting. Check your internet, or play on this device.'},12000);
