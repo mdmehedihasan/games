@@ -138,7 +138,7 @@ body{--ar:1;--res:200px;--min:150px;--gut:16px;--safe:calc(env(safe-area-inset-t
 body.hexb{--ar:.873}
 body[data-s=home]{--res:628px;--min:min(200px,46vw)}body[data-s=lobby][data-m=online]{--res:560px;--min:min(230px,52vw)}body[data-s=lobby][data-m=local]{--res:430px}
 body[data-s=play][data-m=online]{--res:324px}body[data-s=play][data-m=local]{--res:196px}body[data-s=over][data-m=online]{--res:500px;--min:min(230px,52vw)}body[data-s=over][data-m=local]{--res:400px}
-main{position:fixed;inset:0 0 auto;margin:0 auto;height:var(--vh,100dvh);transform:translateY(var(--vt,0px));display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;
+main{position:fixed;inset:0 0 auto;margin:0 auto;height:var(--vh,100dvh);transform:translateY(calc(var(--vt,0px) - var(--up,0px)));display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;
  padding:calc(6px + env(safe-area-inset-top,0px)) calc(var(--gut)/2 + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(var(--gut)/2 + env(safe-area-inset-left,0px))}
 header{flex:none;gap:8px;max-width:640px}header h1{font-size:clamp(20px,6vw,30px);overflow:hidden;text-overflow:ellipsis}
 .scene{flex:none;width:auto;padding-bottom:7px}
@@ -158,15 +158,21 @@ section.panel{display:grid;gap:8px;align-content:start;width:100%}
 #strip{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}#strip::-webkit-scrollbar{display:none}
 #strip #reacts,#strip #quick{display:flex!important;gap:4px;overflow:visible;flex:none}#strip #reacts[hidden]{display:none!important}#strip #reacts button{flex:0 0 42px;min-height:42px;font-size:24px;background:none}#strip #quick button{min-height:38px;align-self:center;padding:2px 12px}
 #say{flex:none;gap:6px}#say input,#say button{min-height:44px}
-/* keyboard open: keep the board, the turn and the message box in view */
-body.typing{--res:222px;--min:120px}body.typing header,body.typing #strip,body.typing #codebox,body.typing #seats,body.typing #start,body.typing #wait{display:none!important}
-body.typing #chat:not([hidden]){min-height:100px}
+/* keyboard open: nothing above moves or shrinks; the chat box fills the gap above the keyboard and the emoji row makes room */
+body.typing #strip{display:none}
+body.typing #chat:not([hidden]){position:absolute;z-index:3;left:var(--cl);width:var(--cw);bottom:var(--cb);height:var(--ch);min-height:0;flex:none;background:linear-gradient(#0006,#0006),var(--bg);box-shadow:0 0 0 2px #ffffff30}
+body.typing #log{min-height:0}
 @media(max-height:640px){body[data-s=home]{--min:118px}}
 @media(min-width:600px){body[data-s=play][data-m=online]{--res:430px}}
 /* wide screens and phones held sideways: board on the left, everything else on the right */
 body.wide{--res:26px!important;--min:140px!important;--bw:max(var(--min),min(58vw,(var(--vh,100dvh) - var(--res) - var(--safe)) / var(--ar)))}
 body.wide main{display:grid;grid-template-columns:var(--bw) minmax(0,500px);grid-template-rows:auto minmax(0,1fr);justify-content:center;column-gap:clamp(12px,2.5vw,36px);align-items:start}
-body.wide .scene{grid-row:1/3;align-self:center;order:-1}body.wide main>.panel{height:100%}body.wide.typing header{display:flex!important}
+body.wide .scene{grid-row:1/3;align-self:center;order:-1}body.wide main>.panel{height:100%}
+@media(min-width:600px){body:not(.wide){--bw:max(var(--min),min(520px,(var(--vh,100dvh) - var(--res) - var(--safe)) / var(--ar)))}main>.panel,header{max-width:520px}}
+@media(min-width:900px) and (min-height:520px){body.wide{--bw:min(520px,46vw,(var(--vh,100dvh) - 48px) / var(--ar))}
+ body.wide main{grid-template-columns:var(--bw) 370px;grid-template-rows:auto auto;align-content:center;column-gap:28px}
+ body.wide main>.panel{height:max(400px,calc(var(--bw)*var(--ar) - 46px));max-height:calc(var(--vh,100dvh) - 76px)}
+ body.wide[data-s=home] main>.panel{height:auto}body.wide header h1{font-size:22px}body.wide header button{padding:4px 12px}body.wide .scene{align-self:start}}
 @media(max-height:460px){body.wide #play{min-height:62px}body.wide #die{width:62px;height:62px}body.wide .lean{scale:.66}body.wide header button,body.wide header #snd{min-height:38px}body.wide #chat:not([hidden]){min-height:120px}body.wide[data-s=lobby] #strip{display:none}body.wide[data-s=lobby] #chat:not([hidden]){flex:1 1 98px;min-height:98px}body.wide #lobby #seats{min-height:46px}body.wide #start,body.wide #invite{min-height:40px}}
 </style>
 <dialog id="player" aria-labelledby="whoname"><form method="dialog"><h2 id="whoname"></h2><button type="button" id="hide"></button><a class="btn" id="report">Report this player</a><button>Close</button></form></dialog>
@@ -179,13 +185,13 @@ body.wide .scene{grid-row:1/3;align-self:center;order:-1}body.wide main>.panel{h
 <input id="file" type="file" accept="image/*" hidden><input id="shot" type="file" accept="image/*" capture="user" hidden><button type="button" class="go" id="snap" hidden>Take photo</button><button type="button" class="go" id="use" hidden>Use this photo</button>
 <div class="row"><button type="button" id="choose">Upload photo</button><button type="button" id="cam">Use camera</button></div>
 <div class="row"><button type="button" id="nopic">Remove photo</button><button>Close</button></div></form></dialog>
-<script src="config.js?v=104"></script>
-<script src="lib.js?v=104"></script>
+<script src="config.js?v=105"></script>
+<script src="lib.js?v=105"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=104"></script>
+<script src="relay.js?v=105"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
@@ -264,16 +270,24 @@ const clean=d=>{const G=d.g||{},N=int(d.n,2,6,4),B=size(N),f=fresh(0,B),E=13*B+4
 
 /* ---- sound ---- */
 /* phones only allow audio that is switched on inside a tap, so every tap (re)opens it */
-let ac,out;
+let ac,out,nb,wokeAt=0,clock=0,quiet;
+const shutAudio=()=>{if(ac&&ac.state!=='closed')ac.close().catch(()=>{})};
+const build=()=>{shutAudio();ac=new(window.AudioContext||window.webkitAudioContext)();nb=null;out=ac.createDynamicsCompressor();const v=ac.createGain();v.gain.value=1;out.connect(v).connect(ac.destination);const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)};
+/* a silent looping clip makes older iPhones treat the game as media, so the silent switch does not mute it */
+const hush=()=>{if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;if(!quiet){const n=800,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));quiet.loop=true}
+ if(quiet.paused)quiet.play().catch(()=>{})};
 const wake=()=>{if(!sound)return;try{
-  if(navigator.audioSession)navigator.audioSession.type='playback'; /* iPhone: play even with the silent switch on */
-  if(!ac||ac.state==='closed'){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const v=ac.createGain();v.gain.value=.9;out.connect(v).connect(ac.destination);
-   const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}
-  if(ac.state!=='running')ac.resume()}catch{}};
-for(const e of['pointerdown','touchend','click','keydown'])addEventListener(e,wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac)wake()});
-const tone=(f,d=.12,w=0,vol=.35,type='triangle',to=f)=>{if(!sound||!ac||ac.state!=='running')return;try{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(out);o.start(t);o.stop(t+d+.02)}catch{}};
-let nb;const knock=(w,vol=.5,f=1800)=>{if(!sound||!ac||ac.state!=='running')return;try{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.06|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}
+  if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
+  hush();const now=Date.now(),stuck=ac&&wokeAt&&now-wokeAt>700&&(ac.state!=='running'||ac.currentTime===clock);
+  if(!ac||ac.state==='closed'||stuck)build();
+  if(ac.state!=='running')ac.resume?.().catch?.(()=>{});
+  if(!wokeAt||now-wokeAt>700){wokeAt=now;clock=ac.currentTime}}catch{}};
+const live=()=>sound&&ac&&(ac.state==='running'||Date.now()-wokeAt<1500);
+for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet?.pause();else if(ac)wake()});
+navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ac){wokeAt=1;clock=ac.currentTime}});
+const tone=(f,d=.12,w=0,vol=.35,type='triangle',to=f)=>{if(!live())return;try{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(out);o.start(t);o.stop(t+d+.02)}catch{}};
+const knock=(w,vol=.5,f=1800)=>{if(!live())return;try{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.06|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}
   const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=nb;q.type='bandpass';q.frequency.value=f;v.gain.value=vol;n.connect(q).connect(v).connect(out);n.start(ac.currentTime+w)}catch{}};
 const sfx={msg(){tone(660,.09,0,.3,'sine');tone(990,.14,.08,.3,'sine')},roll(){[0,.07,.13,.21,.3,.41,.54,.68].forEach((w,i)=>knock(w,1.6-i*.12,1300+Math.random()*1500))},hop(v){tone(392*2**([0,2,4,7,9][v%5]/12+Math.min(2,v/26|0)),.11,0,.4)},
  six(){[523,659,784].forEach((f,i)=>tone(f,.16,i*.08,.35,'square'))},cap(){tone(700,.45,0,.45,'sawtooth',90);knock(.02,2,500);knock(.12,1.6,300)},home(){[523,659,784,1047].forEach((f,i)=>tone(f,.28,i*.09,.4))},
@@ -455,10 +469,11 @@ async function sit(want){
    await ref.update({seats:{['s'+i]:{k:'human',id:uid,name:myName(),pic:myPic}}});await new Promise(r=>setTimeout(r,1200));if(c!==code)return;const z=clean((await ref.get()).data()||{});if(SIX.some(i=>z.seats['s'+i].id===uid)||z.g.phase!=='lobby')return}
   fail('The room is busy. Tap a seat to try again.')}
  catch(e){fail('Could not join. Check your connection and tap a seat.')}}
+let slowT=0;
 function enter(c){
  fail('');mode='online';code=c;room=null;seenFx=null;seenChat=null;g=fresh();shown=null;busy=false;unlist?.();unlist=null;unsub?.();
  ls.set('ludo-room',c);
- let first=true;const slow=setTimeout(()=>fail('Still trying to reach the room…'),10000);
+ clearTimeout(slowT);let first=true;const slow=slowT=setTimeout(()=>{if(first&&c===code&&mode==='online')fail('Still trying to reach the room…')},10000);
  unsub=db.doc('games/'+c).onSnapshot(s=>{
   if(c!==code||mode!=='online')return;
   if(!s.exists){if(s.metadata.fromCache)return;clearTimeout(slow);goHome();fail('Room '+c+' was not found or has closed.');return}
@@ -496,7 +511,7 @@ function options(){bots=Math.max(people===1?1:0,Math.min(bots,6-people));ls.set(
  chips('people',1,()=>people,k=>people=k,()=>true);chips('bots',0,()=>bots,k=>bots=k,k=>k+people<=6&&k+people>=2);
  const solo=people===1;$('create').hidden=solo;$('local').classList.toggle('go',solo);$('local').textContent=solo?'Play against the computer':'Play on this device';
  if(mode==='home'){PV=deal(true);g=fresh(0,size(people+bots));place(g.pos);ui()}}
-function goHome(){unsub?.();unsub=null;stop();mode='home';code='';room=null;g=fresh(0,size(people+bots));shown=null;busy=false;
+function goHome(){clearTimeout(slowT);unsub?.();unsub=null;stop();mode='home';code='';room=null;g=fresh(0,size(people+bots));shown=null;busy=false;
   ls.set('ludo-room','');if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  face(6);options();watchRooms()}
 $('create').onclick=async()=>{
@@ -522,7 +537,7 @@ $('invite').onclick=async()=>{const b=$('invite'),text='Join my Ludo game! Room 
  try{if(window.LudoNative){LudoNative.share(text);return}if(Lib.Capacitor.isNativePlatform()){await Lib.Share.share({title:'LudoKnock',text});return}if(navigator.share){await navigator.share({title:'LudoKnock',text});return}}catch(e){return}
  try{await navigator.clipboard.writeText(text);b.textContent='Invite copied';setTimeout(()=>b.textContent='Share room code',2000)}catch{fail('Send your friends this code: '+code)}};
 const sndUI=()=>{$('snd').setAttribute('aria-pressed',sound)};
-$('snd').onclick=()=>{sound=!sound;ls.set('ludo-snd',sound?'1':'0');sndUI();wake();if(sound)setTimeout(sfx.home,120)};sndUI();
+$('snd').onclick=()=>{sound=!sound;ls.set('ludo-snd',sound?'1':'0');sndUI();if(!sound)quiet?.pause();wake();if(sound){setTimeout(()=>sfx.home(),150);setTimeout(()=>{if(sound&&(!ac||ac.state!=='running'))fail('Your browser is blocking sound. Tap the board once, or check that this site is not muted.')},1200)}else fail('')};sndUI();
 
 $('reacts').replaceChildren(...REACT.map((e,k)=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-label','Send reaction '+e);b.onclick=()=>{const i=mySeat();if(i===undefined||Date.now()-lastR<600)return;lastR=Date.now();db.doc('games/'+code).update({fx:{['s'+i]:{e:k,at:Date.now()}}}).catch(()=>{})};return b}));
 let lastR=0;
@@ -538,7 +553,7 @@ let whoId='';const openWho=p=>{whoId=seat(p).id;$('whoname').textContent=nm(p);$
 $('hide').onclick=()=>{hid.has(whoId)?hid.delete(whoId):hid.add(whoId);ls.set('ludo-hide',[...hid].slice(-200).join(','));$('player').close();ui()};
 $('about').onclick=()=>$('info').showModal();$('mail').href='mailto:'+SUPPORT_EMAIL;$('mail').textContent=SUPPORT_EMAIL;
 let cam=null;
-const stopCam=()=>{cam?.getTracks().forEach(t=>t.stop());cam=null;$('vid').srcObject=null;$('vid').hidden=$('snap').hidden=true;$('cv').hidden=false;$('cam').hidden=false};
+const stopCam=()=>{if(cam)shutAudio();cam?.getTracks().forEach(t=>t.stop());cam=null;$('vid').srcObject=null;$('vid').hidden=$('snap').hidden=true;$('cv').hidden=false;$('cam').hidden=false};
 $('crop').addEventListener('close',stopCam);
 $('cam').onclick=async()=>{
  if(!navigator.mediaDevices?.getUserMedia||$('cam').dataset.fall)return $('shot').click(); /* fall back to the phone's own camera app */
@@ -563,9 +578,15 @@ const fromHash=()=>{const c=ls.get('ludo-room');return /^[A-HJKMNP-Z2-9]{6}$/.te
 
 /* ---- fit the visible area, including when the keyboard opens ---- */
 let baseH=0,baseW=0;const vv=window.visualViewport;
-function fit(){const w=innerWidth,h=Math.round(vv&&vv.scale<1.05?vv.height:innerHeight),D=document.body,foc=document.activeElement,typing=/^(msgbox|name|code)$/.test(foc?.id||'')&&w===baseW&&h<baseH*.8;
- if(!typing){baseH=h;baseW=w}D.style.setProperty('--vh',h+'px');D.style.setProperty('--vt',(vv&&vv.scale<1.05?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
- D.classList.toggle('typing',typing&&foc.id==='msgbox');D.classList.toggle('wide',w>baseH*1.08);$('log').scrollTop=$('log').scrollHeight;if(typing&&foc.id!=='msgbox')foc.scrollIntoView({block:'center'})}
+function fit(){const w=innerWidth,z=vv&&vv.scale<1.05,h=Math.round(z?vv.height:innerHeight),D=document.body,V=(k,v)=>D.style.setProperty(k,Math.round(v)+'px'),id=document.activeElement?.id||'',typing=/^(msgbox|name|code)$/.test(id)&&w===baseW&&h<baseH*.8;
+ if(!typing){baseH=h;baseW=w}V('--vh',baseH);V('--vt',z?Math.max(0,vv.offsetTop):0);D.classList.toggle('wide',w>baseH*1.08);
+ const chat=typing&&id==='msgbox';
+ if(chat){const M=document.querySelector('main').getBoundingClientRect(),P=document.querySelector('main>.panel').getBoundingClientRect(),y=e=>e.getBoundingClientRect().bottom-M.top,wide=D.classList.contains('wide'),die=$('play').hidden?0:y($('play'));
+  let top=wide?y(document.querySelector('header')):y(document.querySelector('.scene'));if(die&&h-die>=120)top=die;
+  V('--cl',P.left-M.left);V('--cw',P.width);V('--cb',baseH-h+4);V('--ch',Math.max(62,h-top-10))}
+ D.classList.toggle('typing',chat);$('log').scrollTop=$('log').scrollHeight;
+ if(typing&&!chat){const e=$(id).getBoundingClientRect(),M=document.querySelector('main').getBoundingClientRect(),over=e.bottom-M.top-h+12;V('--up',Math.max(0,over+(parseFloat(D.style.getPropertyValue('--up'))||0)))}else V('--up',0)}
+$('say').querySelector('button').addEventListener('pointerdown',e=>e.preventDefault()); /* keep the keyboard open after Send */
 addEventListener('resize',fit);vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));document.addEventListener('focusout',()=>setTimeout(fit,60));fit();
 /* ---- boot ---- */
 face(6);options();
