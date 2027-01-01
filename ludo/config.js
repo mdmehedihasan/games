@@ -5,3 +5,7 @@ window.RELAYS=[{url:'wss://broker.emqx.io:8084/mqtt'},{url:'wss://broker.hivemq.
 window.SUPPORT_EMAIL='mehedicsebu@gmail.com';
 /* Where friends without the app can play. Used in invites. */
 window.WEB_URL='https://game.techzooala.com/ludo/';
+/* Voice calls connect players directly. These free servers only help devices find each other.
+   Some mobile networks also need a TURN relay. Add one here when you have it, for example:
+   {urls:'turn:YOUR-SERVER:3478',username:'ludo',credential:'YOUR-PASSWORD'} */
+window.ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
