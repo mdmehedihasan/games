@@ -301,24 +301,24 @@ body[data-s=play][data-m=online],body[data-s=over][data-m=online]{--res:442px;--
 #acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:44px;justify-content:safe center;padding:1px}#acts::-webkit-scrollbar{display:none}#acts button{flex:none;min-height:42px;padding:4px 15px;font-size:16px;background:#fff}#acts .pass{position:sticky;left:0;z-index:1;box-shadow:inset 0 0 0 1.5px #6a3df0,6px 0 8px -4px #1d123340}#acts .suit{padding:4px 13px}.si svg{display:block}
 #hand{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;min-height:96px;padding:10px 4px 3px;--cw:60px}#hand .card{flex:none;width:var(--cw);height:calc(var(--cw)*1.42);min-height:0;padding:0;margin-left:var(--ml,0px);background:#fff center/100% 100% no-repeat;border-radius:calc(var(--cw)*.11);box-shadow:0 2px 6px -2px #1d123380;transition:transform .14s,filter .2s;opacity:1}
 #hand .card:first-child{margin-left:0}#hand .card.no{filter:brightness(.72) saturate(.7)}#hand .card.can{transform:translateY(-6px);box-shadow:0 0 0 2px #6a3df0,0 6px 12px -4px #1d1233a0;cursor:pointer}#hand .card.can:active{transform:translateY(-8px)}#hand .card.sent{transform:translateY(-9px);outline:3px solid #ffd42f;outline-offset:1px;filter:none}#hand .card.new{outline:3px solid #ffd42f;outline-offset:1px}
-#acts button{white-space:nowrap}@media(max-width:400px){#acts button{padding:4px 11px;font-size:15px}#acts .suit{padding:4px 10px}#acts{gap:5px}}body.dk #say2{color:#fff}#again{align-self:center}
+#acts button{white-space:nowrap}#acts button.col{flex:0 1 112px;justify-content:center;padding:4px 2px;font-size:clamp(13px,3.8vw,16px)}@media(max-width:400px){#acts button{padding:4px 11px;font-size:15px}#acts .suit{padding:4px 10px}#acts{gap:5px}}body.dk #say2{color:#fff}#again{align-self:center}
 .th{font-size:13px;font-weight:600;margin:3px 0 -3px 4px!important}body.dk .th{color:#fff}#lobr>*{min-height:46px}
 body.keys #acts .pass{box-shadow:none}body.keys #say2 #msg{display:none}body.keys #say2{min-height:22px;padding-right:44px}body.keys #play{padding-right:0!important}body.keys[data-s=play] #log{display:none}body.keys #hand{min-height:0;--cw:46px}body.keys #keys{flex-basis:160px}body.keys[data-s=play] #kx{top:-42px}body.keys[data-s=lobby] #lobr{display:none}
 body.keys[data-s=play] #kx,body.keys[data-s=over] #kx{top:5px;right:5px}body.keys[data-s=play] #say,body.keys[data-s=over] #say{padding-right:42px}
 @media(max-height:780px){body[data-s=lobby]:not(.wide) .scene{display:none}}
-@media(max-height:600px){#hand{--cw:48px!important;min-height:68px}body[data-s=play],body[data-s=over]{--min:min(168px,48vw)!important}body[data-s=play] #chat:not([hidden]){min-height:112px}body[data-s=play][data-m=online]{--res:407px}}
+@media(max-height:600px){#hand{--cw:48px!important;min-height:68px}body[data-s=play],body[data-s=over]{--min:min(168px,48vw)!important}body[data-s=play] #chat:not([hidden]){min-height:94px}body[data-s=play][data-m=online]{--res:407px}}
 @media(min-width:600px){#hand{--cw:66px}body[data-s=play][data-m=online]{--res:470px}}
 @media(min-width:900px) and (min-height:520px){#hand{--cw:60px}body.wide main>.panel{height:max(600px,calc(var(--bw)*var(--ar) - 46px))}}
 body.wide #hand{--cw:60px;justify-content:safe center}
 @media(max-height:460px){body.wide #hand{--cw:40px;min-height:58px}body.wide #play{gap:3px}body.wide #acts button{min-height:36px}body.wide #acts{min-height:38px}body.wide #chat:not([hidden]){min-height:96px!important}body.wide #tools{display:none}}
 </style>
-<script src="config.js?v=1"></script>
-<script src="lib.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="lib.js?v=2"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=1"></script>
+<script src="relay.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
