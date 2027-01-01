@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BMqEiPuKRZti8RXjfBthWJEFHTWmF85yv4nAociRXPU=' 'sha256-bg+SHdWz82cixCeeXwn+0ZrmAxR9/hotBiQP0t2dL3I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; font-src 'self' data:; connect-src 'self' wss: ; worker-src blob:; base-uri 'none'; form-action 'self'"><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BMqEiPuKRZti8RXjfBthWJEFHTWmF85yv4nAociRXPU=' 'sha256-Kz2sKJpdZW95d1yZKeElZFLMWEdQX1RzRsnfoNiE3u4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; font-src 'self' data:; connect-src 'self' wss: ; worker-src blob:; base-uri 'none'; form-action 'self'"><meta charset="utf-8">
 <title>Play 29 card game online with friends, no login | Techzooala</title>
 <meta name="description" content="Play the 29 card game online with friends or against the computer. Full rules with pair, double, redouble, single hand and seventh card. No login, email or phone number.">
 <meta property="og:title" content="29 card game, no login"><meta property="og:description" content="No login needed. Share a code and play 29."><meta property="og:image" content="https://game.techzooala.com/29/share.png"><meta name="twitter:card" content="summary_large_image">
@@ -311,13 +311,13 @@ body.keys[data-s=play] #kx,body.keys[data-s=over] #kx{top:5px;right:5px}body.key
 body.wide #hand{--cw:min(54px,calc((100vw - var(--bw) - 60px)/(var(--n)*.86 + .14)),calc(366px/(var(--n)*.86 + .14)))}
 @media(max-height:460px){body.wide #hand{--cw:40px;min-height:58px}body.wide #play{gap:3px}body.wide #acts button{min-height:36px}body.wide #acts{min-height:38px}body.wide #chat:not([hidden]){min-height:96px!important}body.wide #tools{display:none}}
 </style>
-<script src="config.js?v=2"></script>
-<script src="lib.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="lib.js?v=3"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=2"></script>
+<script src="relay.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
@@ -531,7 +531,7 @@ const say1=t=>({Us:'We',Them:'They'}[sideName(t)]||sideName(t));
 function drawInfo(){infoL.replaceChildren();const ph=g.phase,playing=mode!=='home'&&ph!=='lobby';
  stat.forEach((s,p)=>{s.replaceChildren();pile[p].replaceChildren();if(!playing||!seat(p).k)return;const[cx,cy]=G.yc(p),v=G.at(p);
   let t='';if(g.stage==='bid')t=g.said[p];else if(g.stage==='call'||g.stage==='re')t={ok:'Ready',double:'Double!',single:'Single hand!',re:'Redouble!'}[g.calls[p]]||'';else if(g.single>=0?p===g.single:p===g.bidder)t=g.single>=0?'Single':'Bid '+g.bid;
-  if(t&&(v||!/^(Ready|Pass)$/.test(t)||g.stage!=='play')){const w=t.length*.36+.7,x=v===1?cx-1.35-w/2+.9:v===3?cx+1.35+w/2-.9:v===2?cx-1.45-w/2:cx+1.5+w/2,y=v%2?cy-1.75:cy+(v===0?-.55:1.35),win=p===g.holder||p===g.bidder||/!/.test(t);el('rect',{x:x-w/2,y:y-.48,width:w,height:.96,rx:.48,fill:win?'#ffd42f':'#ffffff'},s);TX(t,x,y+.22,.6,{'text-anchor':'middle',fill:'#1d1233','font-weight':700},s)}
+  if(t&&(v||!/^(Ready|Pass)$/.test(t)||g.stage!=='play')){const w=t.length*.36+.7,x=v===1?cx-1.35-w/2+.9:v===3?cx+1.35+w/2-.9:v===2?cx-2.15-w/2:cx+1.5+w/2,y=v%2?cy-1.75:cy+(v===0?-.55:1.35),win=p===g.holder||p===g.bidder||/!/.test(t);el('rect',{x:x-w/2,y:y-.48,width:w,height:.96,rx:.48,fill:win?'#ffd42f':'#ffffff'},s);TX(t,x,y+.22,.6,{'text-anchor':'middle',fill:'#1d1233','font-weight':700},s)}
   if(p===g.dealer){const x=v===1?cx+1.05:cx-1.05,y=cy+1.0;el('circle',{cx:x,cy:y,r:.4,fill:'#fff',stroke:'#25154f','stroke-width':.06},s);TX('D',x,y+.2,.55,{'text-anchor':'middle',fill:'#1d1233','font-weight':700},s)}
   const n=g.cnt[p];if(v&&n){const[x,y]=v===2?[cx-2.6,cy-.1]:[cx,cy+3.1];for(let i=0;i<n;i++){const d=(i-(n-1)/2);cardAt(BACK,[x+d*.2,y+Math.abs(d)*.03],.8,pile[p],d*5)}}});
  if(!playing)return;
