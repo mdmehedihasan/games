@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BMqEiPuKRZti8RXjfBthWJEFHTWmF85yv4nAociRXPU=' 'sha256-ULmq3mmmYSGSzO80e3KT1HcXDXvtMbyZ2RlUIOdPNVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; font-src 'self' data:; connect-src 'self' wss: ; worker-src blob:; base-uri 'none'; form-action 'self'"><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BMqEiPuKRZti8RXjfBthWJEFHTWmF85yv4nAociRXPU=' 'sha256-fSkusflnC1w4Ypc+KL+FG89DfZL00McaBa/C+0pFLNc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; font-src 'self' data:; connect-src 'self' wss: ; worker-src blob:; base-uri 'none'; form-action 'self'"><meta charset="utf-8">
 <title>LudoKnock: play Ludo online, no login</title>
 <meta name="description" content="Play Ludo online with 2 to 6 people. Share a room code, no login needed.">
 <meta property="og:title" content="LudoKnock"><meta property="og:description" content="Share a code. Play Ludo together."><meta property="og:image" content="https://game.techzooala.com/ludo/share.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#cfe0db">
+<meta name="theme-color" content="#e9eef0">
 <link rel="canonical" href="https://game.techzooala.com/ludo/"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts.css">
@@ -50,7 +50,7 @@ header button{min-height:44px;padding:4px 14px;font-size:15px}#snd{width:44px;pa
 </style>
 <div id="sky" aria-hidden="true"></div><canvas id="conf" aria-hidden="true"></canvas>
 <main>
-<header><h1>LudoKnock</h1><button id="roomb" hidden></button><button id="help">Rules</button><button id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path id="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="mut" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="leave" hidden>Leave</button></header>
+<header><h1>LudoKnock</h1><button id="roomb" hidden></button><button id="paint" aria-label="Background color"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2.100-1 1.700-2.100-.5-1.400.3-2.700 1.900-2.700H18c1.900 0 3-1.400 3-3.700C21 6.800 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.500" cy="12" r="1.500" fill="#c63a32"/><circle cx="10" cy="7.600" r="1.500" fill="#e3a21a"/><circle cx="15" cy="7.800" r="1.500" fill="#2a4fae"/></svg></button><button id="help" aria-label="Rules"><b>?</b></button><button id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path id="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="mut" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="leave" hidden>Leave</button></header>
 <div class="scene"><div id="frame"><svg id="board" viewBox="0 0 1200 1200" role="group" aria-label="Ludo board"></svg></div></div>
 <style>
 .row{display:flex;gap:10px}.row>*{flex:1}
@@ -210,6 +210,9 @@ body.keys[data-s=lobby] #seats,body.keys[data-s=lobby] #start,body.keys[data-s=l
 <dialog id="info" aria-label="Privacy and help"><form method="dialog"><h2>Privacy and help</h2>
 <p>LudoKnock has no accounts, ads or tracking.</p><p>Your name and photo are kept on your phone. In an online room they are sent with your chat messages, encrypted, to the people who have your room code. A room is erased when the last player leaves, or one day after its last move.</p><p>Your camera is used only when you tap Use camera, and your microphone only while you are in a voice call. Calls are encrypted and go directly between players, never recorded. Players in a call can technically see each other's internet address.</p><p>To block or report someone, tap their court during an online game.</p><p><a id="tlink2" target="_blank" rel="noopener">Terms of use</a> · <a id="plink2" target="_blank" rel="noopener">Privacy policy</a></p>
 <p>Contact: <a id="mail"></a></p><button>Close</button></form></dialog>
+<dialog id="bgd" aria-labelledby="bgh"><form method="dialog"><h2 id="bgh">Background color</h2><div id="bgs" role="group" aria-label="Colors"></div>
+<label for="bgc" id="bgl">Your own color<input type="color" id="bgc" value="#e9eef0"></label>
+<button type="button" id="bgt" aria-pressed="false">Change color with each turn</button><button class="go">Done</button></form></dialog>
 <dialog id="roomd" aria-labelledby="roomh"><form method="dialog"><h2 id="roomh">Room code</h2><p class="code" id="roomc"></p><button type="button" class="go" id="rshare">Share code</button>
 <div id="rhost"><label for="rcode">New code<span class="tick"><input id="rcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button type="button" class="ok" id="rcodeok" aria-label="Save room code"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.7 4.7L19.5 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></label><button type="button" id="rrand">Pick a random code</button>
 <p class="small">Use 6 letters or numbers. Everyone here moves with you, and the old code stops working. An easy word can be guessed by strangers.</p></div><p class="small" id="rwho"></p><p id="rerr" role="alert"></p><button>Close</button></form></dialog>
@@ -223,9 +226,8 @@ body.keys[data-s=lobby] #seats,body.keys[data-s=lobby] #start,body.keys[data-s=l
 <div class="row"><button type="button" id="nopic">Remove photo</button><button>Close</button></div></form></dialog>
 <style>
 /* ---- marble and stone ---- */
-@property --sw{syntax:'<angle>';inherits:false;initial-value:0deg}
-body{--c0:#c63a32;--c1:#0f7f5c;--c2:#e3a21a;--c3:#2a4fae;--c4:#7d47a8;--c5:#1f9ea3;--marble:#fbfbf8;--ink:#17302e;--gold:#17302e;--deep:#ffffffa6;--line:#17302e38;--bg:#cfe0db;--tc:#17302e;
- font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%2317302e' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M48 14l10 10h14v14l10 10-10 10v14H58L48 82 38 72H24V58L14 48l10-10V24h14zM0 14l10 10h14v14M96 14L86 24H72v14M0 82l10-10h14V58M96 82L86 72H72V58M14 0l10 10v14M82 0L72 10v14M14 96l10-10V72M82 96L72 86V72'/%3E%3C/svg%3E");color:var(--ink)}
+body{--c0:#c63a32;--c1:#0f7f5c;--c2:#e3a21a;--c3:#2a4fae;--c4:#7d47a8;--c5:#1f9ea3;--marble:#fbfbf8;--ink:#17302e;--gold:#17302e;--deep:#ffffffa6;--line:#17302e38;--bg:#e9eef0;--tc:#17302e;
+ font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 body[data-t="0"]{--bg:#f1cec7;--tc:var(--c0)}body[data-t="1"]{--bg:#c3e2d3;--tc:var(--c1)}body[data-t="2"]{--bg:#f3dfae;--tc:var(--c2)}body[data-t="3"]{--bg:#cad5f1;--tc:var(--c3)}body[data-t="4"]{--bg:#dfd0ee;--tc:var(--c4)}body[data-t="5"]{--bg:#c2e5e5;--tc:var(--c5)}
 #sky{display:none}h1,.code,#roomb,#board text{font-family:Laila,"Hind Siliguri",serif;font-weight:700}
 h1{letter-spacing:-.01em}h2{font-weight:700}:focus-visible{outline-color:var(--c3)}::placeholder{color:#17302e99;opacity:1}
@@ -237,14 +239,12 @@ input{background:var(--marble);border:1.5px solid #17302e70;border-radius:10px}
 .ok{border-radius:8px;background:var(--ink);color:var(--marble);box-shadow:none}.ok.done{background:var(--c1);color:#fff}
 .seat{background:var(--deep);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}.seat button{background:var(--marble)}
 .code{color:var(--ink);letter-spacing:.03em}#codebox .code{font-size:clamp(26px,8.4vw,36px);letter-spacing:.03em}#roomb{color:var(--ink)}#roomb small{font-family:"Hind Siliguri",sans-serif;font-weight:500}a,.plain{color:#1f4296}.btn{background:var(--deep);color:var(--ink);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
-/* frame: a stone band in the colour of whoever is playing; light runs around it once when the turn changes */
-#frame{--sw:0deg;border-radius:14px;padding:calc(var(--bw)*.017);background:conic-gradient(from var(--sw),var(--tc) 0 84%,color-mix(in srgb,var(--tc) 25%,#fff) 94%,var(--tc) 100%);box-shadow:0 0 0 3px var(--marble),0 0 0 4px var(--line),0 14px 30px -12px #17302e73;transition:none}
-@keyframes sw0{from{--sw:0deg}to{--sw:360deg}}@keyframes sw1{from{--sw:0deg}to{--sw:360deg}}@keyframes sw2{from{--sw:0deg}to{--sw:360deg}}@keyframes sw3{from{--sw:0deg}to{--sw:360deg}}@keyframes sw4{from{--sw:0deg}to{--sw:360deg}}@keyframes sw5{from{--sw:0deg}to{--sw:360deg}}
-body[data-t="0"] #frame{animation:sw0 1.1s ease-out}body[data-t="1"] #frame{animation:sw1 1.1s ease-out}body[data-t="2"] #frame{animation:sw2 1.1s ease-out}body[data-t="3"] #frame{animation:sw3 1.1s ease-out}body[data-t="4"] #frame{animation:sw4 1.1s ease-out}body[data-t="5"] #frame{animation:sw5 1.1s ease-out}
-#board{border-radius:7px;background:var(--marble)}#frame.hex{box-shadow:none;animation:none!important;filter:drop-shadow(0 10px 12px #17302e40)}.rim{fill:var(--tc);stroke:var(--tc);transition:fill .5s,stroke .5s}
+/* frame: a still stone band in the colour of whoever is playing */
+#frame{border-radius:14px;padding:calc(var(--bw)*.017);background:var(--tc);transition:background-color .4s;box-shadow:0 0 0 3px var(--marble),0 0 0 4px var(--line),0 14px 30px -12px #17302e73}
+.turn{animation:none}
+#board{border-radius:7px;background:var(--marble)}#frame.hex{background:none;box-shadow:none;filter:drop-shadow(0 10px 12px #17302e40)}.rim{fill:var(--tc);stroke:var(--tc);transition:fill .5s,stroke .5s}
 header{margin-bottom:1px}
-/* pieces lift towards you instead of bouncing */
-.tok.can .jump{animation:lift .55s infinite alternate ease-in-out}@keyframes lift{to{transform:scale(1.16)}}.av.on{animation:none}
+.av.on{animation:none}
 @keyframes pulse{from{stroke-width:4}to{stroke-width:11}}
 /* dice */
 #die{background:none;box-shadow:none;perspective:none;border-radius:16px}.lean{transform:none}
@@ -264,13 +264,24 @@ body.keys[data-s=lobby] #kx,body.keys[data-s=over] #kx{top:6px;right:6px}body.ke
 dialog{background:#f4f8f6;color:var(--ink);border-radius:16px;box-shadow:0 24px 60px -18px #17302e99}dialog::backdrop{background:#17302e80}dialog button:not(.go):not(.ok){background:#fff}#avs button{border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}#cv,#vid{background:#17302e1a}
 #rules h3{color:var(--ink)}#rerr{color:#a82a23}#err{background:var(--marble);color:#9a231d;border-radius:10px;box-shadow:inset 3px 0 0 var(--c0),0 0 0 1px var(--line)}
 </style>
-<script src="config.js?v=111"></script>
-<script src="lib.js?v=111"></script>
+<style>
+#paint,#help{width:44px;padding:0!important;display:grid;place-items:center;flex:none}#help b{font-size:21px;line-height:1}
+#bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}#bgs button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;box-shadow:0 0 0 1px #17302e50}#bgs button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #17302e}
+#bgl{display:flex;align-items:center;justify-content:space-between}#bgc{width:64px;height:44px;min-height:0;padding:3px;cursor:pointer}#bgt[aria-pressed=true]{background:var(--ink)!important;color:var(--marble)}
+/* dark backgrounds: words that sit straight on the background turn light; cards, fields and windows stay light with dark words */
+body.dk{--deep:#f4f7f6;--line:#ffffff30}
+body.dk h1,body.dk .me label,body.dk legend,body.dk main .small,body.dk #play,body.dk #lobbyhead,body.dk #wait,body.dk #codebox .code,body.dk #over>h2{color:#fbfbf8}body.dk input{color:var(--ink)}body.dk .tick .ok{color:var(--marble)}
+body.dk #create,body.dk #local.go,body.dk #join.go,body.dk #start,body.dk #invite,body.dk #again,body.dk .pick button[aria-pressed=true]{background:var(--c2);color:var(--ink)}body.dk #pic{box-shadow:0 0 0 2px var(--c2)}
+body.dk.keys #kx{background:var(--c2);color:var(--ink)}
+@media(max-width:400px){#roomb small{display:none}body:not([data-s=home]) header h1{font-size:18px}header{gap:6px}}
+</style>
+<script src="config.js?v=112"></script>
+<script src="lib.js?v=112"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=111"></script>
+<script src="relay.js?v=112"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
@@ -433,13 +444,12 @@ function setBoard(B){
  for(const p of P){toks[p]=[];for(let t=0;t<4;t++){const o=el('g',{class:'tok'},tokL),j=el('g',{class:'jump'},o);
   const b=el('g',{},j);
   el('circle',{cx:0,cy:0,r:hex?.6:.85,fill:'transparent'},b);
-  el('circle',{class:'halo',cx:0,cy:0,r:.6,fill:'none',stroke:DARK,'stroke-width':.1},b);
-  el('circle',{cx:.07,cy:.13,r:.47,fill:'#17302e',opacity:.32},b);
-  el('circle',{cx:0,cy:0,r:.46,fill:'#fbfbf8',stroke:'#17302e','stroke-width':.035},b);
-  el('circle',{cx:0,cy:0,r:.385,fill:cv(p)},b);
-  el('circle',{cx:0,cy:0,r:.25,fill:'#17302e',opacity:.2},b);
-  el('circle',{cx:0,cy:0,r:.25,fill:'none',stroke:'#fbfbf8','stroke-width':.04,opacity:.8},b);
-  el('path',{d:'M-.27 -.16A.315 .315 0 0 1 .02 -.315',fill:'none',stroke:'#fff','stroke-width':.06,'stroke-linecap':'round',opacity:.85},b);
+  el('circle',{class:'halo',cx:0,cy:.06,r:.58,fill:'none',stroke:DARK,'stroke-width':.1},b);
+  el('ellipse',{cx:.06,cy:.36,rx:.4,ry:.17,fill:'#0005'},b);
+  el('path',{d:'M-.38 .3C-.38 .05-.16 .02-.13-.2H.13C.16 .02 .38 .05 .38 .3A.38 .15 0 0 1-.38 .3Z',fill:cv(p),stroke:'#fff','stroke-width':.07},b);
+  el('path',{d:'M.05-.2H.13C.16 .02 .38 .05 .38 .3A.38 .15 0 0 1 .12 .44Z',fill:'#0003'},b);
+  el('circle',{cx:0,cy:-.33,r:.25,fill:cv(p),stroke:'#fff','stroke-width':.07},b);
+  el('circle',{cx:-.08,cy:-.41,r:.07,fill:'#fffc'},b);
   o.onclick=()=>choose(p,t);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(p,t)}};
   toks[p][t]=[o,b,j]}}
 }
@@ -482,7 +492,7 @@ async function show(){
     if(s.die===6&&s.note!=='three'){sfx.six();shout('Six!',HEX[s.by])}await sleep(160)}else face(s.die);
    const m=s.mv;
    if(m.t>=0){const pos=structuredClone(prev.pos),J=toks[m.p][m.t][2];tokL.append(toks[m.p][m.t][0]);
-    for(let v=m.from+1;v<=m.to;v++){pos[m.p][m.t]=v;place(pos);ani(J,[{transform:'scale(1)'},{transform:'scale(1.32)'},{transform:'scale(.94)'},{transform:'none'}],{duration:m.from<0?320:185});
+    for(let v=m.from+1;v<=m.to;v++){pos[m.p][m.t]=v;place(pos);ani(J,[{transform:'translateY(0) scale(1)'},{transform:'translateY(-48px) scale(1.18,1.25)'},{transform:'translateY(0) scale(1.1,.88)'},{transform:'none'}],{duration:m.from<0?320:185});
      sfx.hop(v);await sleep(m.from<0?300:165);ripple(...mid(m.p,m.t,v),HEX[m.p],v===m.to?1.5:.8)}
     if(m.caps.length){const[x,y]=mid(m.p,m.t,m.to);sfx.cap();buzz([60,40,120]);burst(x,y,HEX[m.caps[0]>>2],22);shout('Caught!',HEX[m.p]);joy(m.p);
      m.caps.forEach(c=>{const T=toks[c>>2][c%4];T[0].classList.add('fly');setTimeout(()=>T[0].classList.remove('fly'),750);ani(T[2],[{transform:'rotate(0) scale(1)'},{transform:'rotate(540deg) scale(1.8)'},{transform:'rotate(1080deg) scale(1)'}],{duration:680});ouch(c>>2)})}
@@ -505,7 +515,7 @@ function ui(){
  for(const k of['home','lobby','play','over'])$(k).hidden=k!==ph;
  $('chat').hidden=mode!=='online'||mySeat()===undefined;drawChat();
  $('leave').hidden=mode==='home';
- document.body.dataset.t=ph==='play'?(anim?g.by:g.turn):'';window.LudoNative?.tint(ph==='play'?(anim?g.by:g.turn):-1);
+ document.body.dataset.t=ph==='play'?(anim?g.by:g.turn):'';paintBg(ph==='play'?(anim?g.by:g.turn):-1);
  av.forEach((A,i)=>{const q=seat(i);A.style.display=q.k?'':'none';
   const pic=look(i);if(A.pic!==pic){A.pic=pic;if(pic)A.img.setAttribute('href',pic);else A.img.removeAttribute('href')}
   A.img.style.display=pic?'':'none';A.bot.style.display=q.k==='bot'?'':'none';A.classList.toggle('on',ph==='play'&&!anim&&g.turn===i);A.classList.toggle('edit',mine(i));A.pen.style.display=mode!=='home'&&mine(i)?'':'none'});vcUI();
@@ -669,6 +679,17 @@ function keysOpen(o){o=o&&kbMini;if(o===document.body.classList.contains('keys')
 function setKb(mini){kbMini=mini&&touch;ls.set('ludo-kb',kbMini?'mini':'phone');document.body.classList.toggle('mini',kbMini);$('msgbox').readOnly=kbMini;if(!kbMini){keysOpen(false);$('msgbox').focus()}else{$('msgbox').blur();keysOpen(true)}}
 document.body.classList.toggle('mini',kbMini);$('msgbox').readOnly=kbMini;$('kx').onclick=()=>keysOpen(false);$('mb').onclick=()=>{if(kbMini)keysOpen(true)};$('tomini').onpointerdown=e=>e.preventDefault();$('tomini').onclick=()=>setKb(true);
 $('quick').replaceChildren(...['Hi all!','Your turn!','Nice move!','Oh no!','So close!','One more game?','Good game!'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>say(t);return b}));
+/* ---- background colour: one of ours, any colour, or one that follows the turn ---- */
+const BGS=[['Pearl','#e9eef0'],['Mint','#cfe0db'],['Sky','#cfe0f5'],['Rose','#f3d5d0'],['Sand','#f1e2bd'],['Lilac','#dfd5f0'],['Ocean','#14506b'],['Forest','#15523f'],['Navy','#1b2a4e'],['Plum','#452a58'],['Wine','#5e1f2b'],['Charcoal','#22272b']],TURNBG=['#f1cec7','#c3e2d3','#f3dfae','#cad5f1','#dfd0ee','#c2e5e5'];
+let bg=ls.get('ludo-bg');if(bg!=='turn'&&!/^#[0-9a-f]{6}$/.test(bg||''))bg='#e9eef0';
+const isDark=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]<.23};
+let bgNow='';function paintBg(t){const c=bg==='turn'?(TURNBG[t]||'#cfe0db'):bg;if(c===bgNow)return;bgNow=c;const d=isDark(c);document.body.style.setProperty('--bg',c);document.body.classList.toggle('dk',d);
+ let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=c;
+ try{window.LudoNative?.ground?.(parseInt(c.slice(1),16),d);if(Lib.Capacitor.isNativePlatform()&&!window.LudoNative)Lib.SystemBars?.setStyle({style:d?'DARK':'LIGHT'}).catch(()=>{})}catch{}}
+const bgUI=()=>{[...$('bgs').children].forEach((b,i)=>b.setAttribute('aria-pressed',BGS[i][1]===bg));$('bgt').setAttribute('aria-pressed',bg==='turn');if(bg!=='turn')$('bgc').value=bg};
+const setBg=c=>{bg=c;ls.set('ludo-bg',c);ui();bgUI()};
+$('bgs').replaceChildren(...BGS.map(([n,c])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.style.background=c;b.onclick=()=>setBg(c);return b}));
+$('bgc').oninput=()=>setBg($('bgc').value);$('bgt').onclick=()=>setBg('turn');$('paint').onclick=()=>{bgUI();$('bgd').showModal()};
 $('help').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
 /* ---- how many people and computers ---- */
 let people=int(+ls.get('ludo-people'),1,6,2),bots=int(+(ls.get('ludo-bots')??0),0,5,0);
