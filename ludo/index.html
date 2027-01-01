@@ -233,7 +233,7 @@ button{border-radius:10px;font-weight:600;background:var(--deep);box-shadow:inse
 button.go,button.go:active{background:var(--ink);color:var(--marble);box-shadow:none}button.go:active{transform:scale(.97)}
 input{background:var(--marble);border:1.5px solid #17302e70;border-radius:10px}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--marble)}.pick button{font-weight:700}
-#pic{border:2px solid var(--marble);box-shadow:0 0 0 2px var(--ink);background-color:var(--marble)}
+#pic{margin-left:3px;border:2px solid var(--marble);box-shadow:0 0 0 2px var(--ink);background-color:var(--marble)}
 .ok{border-radius:8px;background:var(--ink);color:var(--marble);box-shadow:none}.ok.done{background:var(--c1);color:#fff}
 .seat{background:var(--deep);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}.seat button{background:var(--marble)}
 .code{color:var(--ink);letter-spacing:.03em}#codebox .code{font-size:clamp(26px,8.4vw,36px);letter-spacing:.03em}#roomb{color:var(--ink)}#roomb small{font-family:"Hind Siliguri",sans-serif;font-weight:500}a,.plain{color:#1f4296}.btn{background:var(--deep);color:var(--ink);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -264,13 +264,13 @@ body.keys[data-s=lobby] #kx,body.keys[data-s=over] #kx{top:6px;right:6px}body.ke
 dialog{background:#f4f8f6;color:var(--ink);border-radius:16px;box-shadow:0 24px 60px -18px #17302e99}dialog::backdrop{background:#17302e80}dialog button:not(.go):not(.ok){background:#fff}#avs button{border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}#cv,#vid{background:#17302e1a}
 #rules h3{color:var(--ink)}#rerr{color:#a82a23}#err{background:var(--marble);color:#9a231d;border-radius:10px;box-shadow:inset 3px 0 0 var(--c0),0 0 0 1px var(--line)}
 </style>
-<script src="config.js?v=110"></script>
-<script src="lib.js?v=110"></script>
+<script src="config.js?v=111"></script>
+<script src="lib.js?v=111"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=110"></script>
+<script src="relay.js?v=111"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
