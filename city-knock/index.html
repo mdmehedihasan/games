@@ -300,7 +300,7 @@ body{--ar:1}body[data-t]{--tc:#25154f}body[data-t="0"]{--tc:#11a79b}body[data-t=
 body[data-s=home]{--res:638px;--min:min(128px,34vw)}#go2:has(#create[hidden]){grid-template-columns:1fr!important}#go2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#go2 button{padding-inline:6px;width:100%}@media(max-width:380px){#go2 button{font-size:15px}}@media(max-height:720px){body[data-s=home] #promise{font-size:13px}body[data-s=home] .pick button{min-height:38px!important}body[data-s=home] #home{gap:6px}}body[data-s=lobby][data-m=online]{--res:640px;--min:min(150px,40vw)}
 body[data-s=play][data-m=online],body[data-s=over][data-m=online]{--res:350px;--min:min(290px,76vw)}body[data-s=play][data-m=local],body[data-s=over][data-m=local]{--res:236px}
 body[data-s=play] #chat:not([hidden]),body[data-s=over] #chat:not([hidden]){min-height:112px}
-@media(max-height:760px){body:not(.wide):not(.keys):not(.typing)[data-s=play] #log,body:not(.wide):not(.keys):not(.typing)[data-s=over] #log{display:none}body:not(.wide)[data-s=play] #chat:not([hidden]),body:not(.wide)[data-s=over] #chat:not([hidden]){min-height:106px!important;flex:0 0 auto}}
+@media(max-height:760px){body:not(.wide):not(.keys):not(.typing)[data-s=play] #log,body:not(.wide):not(.keys):not(.typing)[data-s=over] #log{display:none}body:not(.wide):not(.keys):not(.typing)[data-s=play] #chat:not([hidden]),body:not(.wide):not(.keys):not(.typing)[data-s=over] #chat:not([hidden]){min-height:106px!important;flex:0 0 auto}}
 #sheet{padding:16px;max-height:88dvh;overflow:auto;width:min(390px,94vw)}#sheetin{display:grid;gap:9px}#sheetin h2{line-height:1.2}#sheetin p{font-size:15px}#sheetin .ph{padding:12px 14px;border-radius:10px;color:#fff;background:#4a1fd0;display:flex;justify-content:space-between;align-items:baseline}#sheetin .ph small{font-size:14px;font-weight:500}
 #sheetin>button{min-height:44px;box-shadow:inset 0 0 0 1px #cfc3f5}#sheetin>button.go{box-shadow:none}.rents{width:100%;border-collapse:collapse;font-size:15px}.rents td{padding:3px 8px}.rents td+td{text-align:right;font-weight:600}.rents .on td{background:#efe8ff;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side{display:grid;gap:6px;align-content:start}.side h3{margin:0;font-size:15px}.side ul{margin:0;padding-left:18px;font-size:15px}.pickl{display:grid;gap:4px;max-height:34dvh;overflow:auto;align-content:start;padding:2px}.pickl .deed{width:100%}.pickl .deed[aria-pressed=true]{background:#1d1233!important;color:#fff;box-shadow:none}.cash{font-weight:700;font-variant-numeric:tabular-nums}.cash small{font-weight:500;color:#5d5378}.steps{display:grid;grid-template-columns:1fr 1fr;gap:4px}.steps button{min-height:38px;padding:2px;font-size:14px;box-shadow:inset 0 0 0 1px #cfc3f5}.who2{display:flex;flex-wrap:wrap;gap:6px}.who2 button{min-height:38px;padding:4px 14px;font-size:15px;box-shadow:inset 0 0 0 1px #cfc3f5}.who2 button[aria-pressed=true]{background:#6a3df0!important;color:#fff}
@@ -321,13 +321,13 @@ body.keys[data-s=play] #kx,body.keys[data-s=over] #kx{top:5px;right:5px}body.key
 body.wide:not([data-m=local]) #hand,body.wide #hand{flex-wrap:wrap;overflow:auto;max-height:30dvh;align-content:start}
 @media(max-height:460px){body.wide #hand{max-height:84px}body.wide #play{gap:3px}body.wide #acts button{min-height:36px}body.wide #acts{min-height:38px}body.wide #chat:not([hidden]){min-height:96px!important}body.wide #tools{display:none}}
 </style>
-<script src="config.js?v=1"></script>
-<script src="lib.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="lib.js?v=2"></script>
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
 </script>
-<script src="relay.js?v=1"></script>
+<script src="relay.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
