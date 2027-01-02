@@ -1,8 +1,15 @@
-# TechZooala Games
+# Techzooala games
 
-Login-free browser games at https://game.techzooala.com
+Free browser games with no login: https://game.techzooala.com
 
-- `/` front page with the game list
-- `/ludo/` LudoKnock
+- `/` front page
+- `/ludo/` Ludo
+- `/29/` 29 card game
+- `/color-knock/` Color Knock
+- `/city-knock/` City Knock
+- `/seven-knock/` Seven Knock
 
-To add a game: put it in its own folder, then copy the game card in `index.html` between the GAMES markers and change the link, picture and text.
+This repository runs the live site. Never put passwords, signing keys or private server details here.
+
+© 2027 Techzooala. All rights reserved. This code is public so the site can run. It is not open source, and you may not copy or reuse it without permission.
+Fonts and libraries belong to their owners and keep their own licenses.
